@@ -21,8 +21,6 @@ Prefill 一次处理整段 Prompt，受算力限制；Decode 每步只生成一�
 - **代价与配比**：解耦带来的新问题，$x$P$y$D 配比与每卡 Goodput 的关系，从单实例容量估算配比，以及何时该用、何时不该用。
 - **实战**：在 vLLM 上部署合并部署与 1P1D 两组对照，量化干扰、比较 Goodput，并从实测数据推导配比。
 
-> ⏰ **信息时效**：论文数据取自 DistServe（arXiv v3）、Splitwise（arXiv v2）、TaiChi（arXiv v1）、Microserving（arXiv v1）；vLLM 相关的接口、参数与命令基于 v0.32.0（2026-10-18 发布）与 `nixl==1.5.0`。P/D 解耦在 vLLM 文档中仍标注为实验性功能，换版本时请对照官方文档核对。
-
 ## 📑 本章小节
 
 - [**7.1 混合 Batching 的问题**](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第7章-pd解耦架构/71-混合batching的问题/)：算术强度与屋脊点、DistServe 的干扰测量、成本模型、尾延迟、Chunked Prefill 的局限与资源耦合
