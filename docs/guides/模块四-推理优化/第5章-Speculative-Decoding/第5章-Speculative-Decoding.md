@@ -2,7 +2,7 @@
 title: "第5章：Speculative Decoding"
 description: "理解 Draft + Verify 与保分布采样，比较独立 Draft、N-gram/Suffix、Medusa/EAGLE/MTP，并掌握收益边界与 vLLM 对照实验"
 pubDate: 2026-04-16
-updatedDate: 2026-12-07
+updatedDate: 2026-12-17
 category: "inference-optimization"
 order: 34
 tags: ["Speculative Decoding", "投机解码", "Medusa", "EAGLE", "MTP", "N-gram"]
@@ -23,6 +23,6 @@ Decode 慢，是因为大模型每读一遍权重只写出一个 Token。投机�
 
 - [**5.1 投机解码核心原理：先猜一段，再让大模型验收**](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第5章-speculative-decoding/51-投机解码核心原理/)：Draft + Verify 流程、保分布证明、one-hot Draft、首个拒绝、KV 回退，验收规则谱系（Block Verification、Typical Acceptance 等）
 - [**5.2 Draft 模型与无模型方案：怎样便宜地猜得更准**](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第5章-speculative-decoding/52-draft模型与无模型方案/)：草稿来源全景、独立小模型与 PARD 并行草稿、Tokenizer 兼容、N-gram/Suffix 与选型
-- [**5.3 Medusa、EAGLE 与 MTP：复用大模型信息生成更好的草稿**](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第5章-speculative-decoding/53-medusa与eagle/)：Medusa 多头、Draft Tree 与 Tree Attention、EAGLE-1/2/3、DeepSeek-V3 MTP、DFlash，以及框架实现与论文的差异
+- [**5.3 Medusa、EAGLE 与 MTP：复用大模型信息生成更好的草稿**](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第5章-speculative-decoding/53-medusa与eagle/)：方法演进主线、Medusa 多头、Draft Tree 与 Tree Attention、EAGLE-1/2/3、DeepSeek-V3 MTP、DFlash，以及框架实现与论文的差异
 - [**5.4 投机解码的收益边界：接受率高，为什么仍可能变慢**](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第5章-speculative-decoding/54-收益边界与限制/)：接受指标口径、提交长度与轮耗时、投机长度的收益递减、并发与抢占、Dynamic SD 与 Adaptive Verification、量化与流式延迟
 - [**5.5 vLLM 投机解码实战：配置、接受率与性能一起测**](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第5章-speculative-decoding/55-vllm投机解码实战/)：配置速查与 v0.32–v0.34 版本差异，基线、N-gram、Draft、EAGLE-3 对照，逐请求接受指标与 Benchmark
