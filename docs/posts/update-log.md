@@ -9,6 +9,22 @@ tags: ["公告", "更新日志"]
 
 ---
 
+## 2026-12-19
+
+### 新增内容
+
+**模块四 · 推理优化** 第 6 章新增 6.5「上下文并行与序列并行」，补上长上下文场景沿序列位置切分的两种并行方式，新增 3 张手绘风格示意图：
+
+- **文章：** [6.5 上下文并行与序列并行：把一条长序列切到多张卡上](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第6章-分布式推理/65-上下文并行与序列并行/) | 从 128K 上下文的激活、注意力计算和 KV 三笔账出发，讲清 SP 的 AllGather/ReduceScatter 换位、CP 的 Ring Attention 与在线 softmax 合并、因果掩码下的负载不均与 Zigzag 均衡，最后给出推理里 PCP 与 DCP 的选型判断和可运行的估算脚本
+
+### 调整内容
+
+- **章节结构调整：** 6.5「上下文并行与序列并行」插入到 6.4 之后，原 6.5「多节点部署」、6.6「vLLM 分布式部署实战」顺延为 6.6、6.7，相关链接与交叉引用已同步更新
+- **文章：** [6.1 推理并行策略总览](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第6章-分布式推理/61-推理并行策略总览/) | 补充 SP/CP 与 TP/PP 的关系，并在并行度选择表中加入长上下文场景
+- **文章：** [6.2 张量并行推理](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第6章-分布式推理/62-张量并行推理/) 与 [6.7 vLLM 分布式部署实战](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第6章-分布式推理/67-vllm分布式部署实战/) | 补充到 6.5 节上下文并行原理的交叉引用
+
+---
+
 ## 2026-12-16
 
 ### 内容优化
@@ -56,9 +72,9 @@ tags: ["公告", "更新日志"]
 
 - **文章：** [6.4 数据并行与专家并行：多开副本，以及让 Token 去找专家](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第6章-分布式推理/64-数据并行与专家并行/) | 从 Dense 模型的多副本讲到 MoE 的注意力 DP + 专家 EP，覆盖两次 All-to-All、空跑同步、负载不均模拟与 EPLB、DeepEP 与 DeepSeek-V3 的部署方案
 
-- **文章：** [6.5 多节点部署：用 Ray 或多进程把一个服务铺到多台机器上](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第6章-分布式推理/65-多节点部署/) | Ray 集群搭建与 rank 布局、多进程 `--nnodes` 写法、MoE 的多节点 DP + EP 启动、InfiniBand 与 GPUDirect RDMA 配置，以及通信自检脚本和排错表
+- **文章：** [6.6 多节点部署：用 Ray 或多进程把一个服务铺到多台机器上](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第6章-分布式推理/66-多节点部署/) | Ray 集群搭建与 rank 布局、多进程 `--nnodes` 写法、MoE 的多节点 DP + EP 启动、InfiniBand 与 GPUDirect RDMA 配置，以及通信自检脚本和排错表
 
-- **文章：** [6.6 vLLM 分布式部署实战：同样 8 张卡，三种切法一起测](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第6章-分布式推理/66-vllm分布式部署实战/) | 在一台 8 卡机上对比 Llama-3.1-70B 的 TP8、TP4×PP2、TP4×DP2：启动前估算 KV 容量，启动后核对日志与指标，用 `vllm bench serve` 扫并发；并介绍用 DCP 消除长上下文的 KV 复制
+- **文章：** [6.7 vLLM 分布式部署实战：同样 8 张卡，三种切法一起测](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第6章-分布式推理/67-vllm分布式部署实战/) | 在一台 8 卡机上对比 Llama-3.1-70B 的 TP8、TP4×PP2、TP4×DP2：启动前估算 KV 容量，启动后核对日志与指标，用 `vllm bench serve` 扫并发；并介绍用 DCP 消除长上下文的 KV 复制
 
 ### 调整内容
 
