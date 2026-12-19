@@ -12,6 +12,10 @@ import rehypeReferences from './src/utils/rehype-references.mjs';
 export default defineConfig({
   site: 'https://caomaolufei.github.io',
   base: '/AIInfraGuide',
+  redirects: {
+    '/inference/模块四-推理优化/第6章-分布式推理/65-多节点部署': '/AIInfraGuide/inference/模块四-推理优化/第6章-分布式推理/66-多节点部署',
+    '/inference/模块四-推理优化/第6章-分布式推理/66-vllm分布式部署实战': '/AIInfraGuide/inference/模块四-推理优化/第6章-分布式推理/67-vllm分布式部署实战',
+  },
   integrations: [tailwind(), sitemap()],
   experimental: {
     contentLayer: true,
