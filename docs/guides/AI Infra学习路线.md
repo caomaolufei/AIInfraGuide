@@ -670,6 +670,7 @@ Decode 阶段每步只生成一个 token，矩阵退化成向量运算，是典�
 - **3Blue1Brown：线性代数的本质**：[https://www.3blue1brown.com/topics/linear-algebra](https://www.3blue1brown.com/topics/linear-algebra)
 - **Andrej Karpathy：Let's build GPT from scratch**：[https://www.youtube.com/watch?v=kCc8FmEb1nY](https://www.youtube.com/watch?v=kCc8FmEb1nY)
 - **MIT The Missing Semester**：[https://missing.csail.mit.edu/](https://missing.csail.mit.edu/)
+- **AI Paper Notes：LLM 效率论文解读**：[https://papernotes.org/topics/llm_efficiency/](https://papernotes.org/topics/llm_efficiency/)，可按专题查阅 KV Cache、推测解码等推理优化研究。
 
 ### 开源项目与工具
 
