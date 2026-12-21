@@ -497,7 +497,7 @@ Prefill/Decode 解耦是系统架构层面的优化，检验重点在于理解"�
 
 **知识点**
 
-- 分布式推理：单卡放不下或吞吐不够时，用 TP、PP、DP 和 EP 把模型铺到多卡多机。MoE 大模型常用"Attention 走 DP、专家走 EP"的组合，多节点部署可借助 Ray 等编排工具
+- 分布式推理：单卡放不下或吞吐不够时，用 TP、PP、DP 和 EP 把模型铺到多卡多机。MoE 大模型常用"Attention 走 DP、专家走 EP"的组合，多节点部署可借助 Ray 等编排工具；长上下文再叠加 SP/CP（vLLM 中对应 PCP 与 DCP），沿序列位置分摊激活、注意力计算和 KV
 - 生产部署：容器化与 Kubernetes 部署、Prometheus 指标与可观测性、按队列长度或 KV Cache 占用做自动扩缩容、Prefix Cache 感知的负载均衡、容量规划
 - 端侧推理：模型导出、端侧运行时（如 ExecuTorch、llama.cpp）、CPU/GPU/NPU 异构执行，以及量化和内存优化
 
@@ -508,6 +508,7 @@ Prefill/Decode 解耦是系统架构层面的优化，检验重点在于理解"�
 | 类型 | 资料 | 说明 |
 |------|------|------|
 | 文档 | vLLM 官方文档（Parallelism and Scaling） | TP/PP/DP/EP 配置与多节点部署 |
+| 文档 | vLLM 官方文档（Context Parallel Deployment） | 长上下文的 PCP 与 DCP 部署、约束与选型 |
 | 文档 | ExecuTorch 官方文档 | PyTorch 官方的端侧推理运行时 |
 
 **检验标准**
