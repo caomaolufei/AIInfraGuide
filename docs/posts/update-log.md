@@ -31,6 +31,10 @@ tags: ["公告", "更新日志"]
 
 - 对 **第2章-推理引擎核心技术** 中的内容进行了梳理和润色，修正了一些不准确的表述，补充了更多的细节。
 
+### 调整内容
+
+- **文章：** [5.3 Medusa、EAGLE 与 MTP](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第5章-speculative-decoding/53-medusa与eagle/) | 校正 Medusa-2 加速比与 SGLang 树形草稿的 Overlap Scheduler 说明，补充 Medusa 头结构与 Typical Acceptance 阈值、EAGLE 草稿网络与训练损失、EAGLE-2 重排规则、EAGLE-3 树深度与数据规模，以及 vLLM v0.32 的 Medusa 实现与 v0.33 的移除时间点
+
 
 ---
 
