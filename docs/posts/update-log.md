@@ -248,9 +248,9 @@ tags: ["公告", "更新日志"]
 
 ### 新增内容
 
-**模块四 · 推理优化** 新增第 12 章「端侧推理」：
+**模块四 · 推理优化** 新增第 9 章「端侧推理」：
 
-- **文章：** [12.1 端侧推理基础：从模型导出到异构硬件执行](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第12章-端侧推理/121-端侧推理基础/) | 系统理解端侧推理的硬件、模型格式、运行时、量化、内存与 Benchmark，并通过 ExecuTorch/XNNPACK 走通最小部署链路
+- **文章：** [9.1 端侧推理基础：从模型导出到异构硬件执行](https://caomaolufei.github.io/AIInfraGuide/inference/模块四-推理优化/第9章-端侧推理/91-端侧推理基础/) | 系统理解端侧推理的硬件、模型格式、运行时、量化、内存与 Benchmark，并通过 ExecuTorch/XNNPACK 走通最小部署链路
 
 ---
 
@@ -430,7 +430,7 @@ tags: ["公告", "更新日志"]
 
 ### 新增内容
 
-- **文章：** [5.1 NVIDIA GPU架构演进：从Volta到Blackwell](https://caomaolufei.github.io/AIInfraGuide/prerequisites/模块一-前置知识/gpunvidia-gpu-evolution/)
+- **文章：** [5.1 NVIDIA GPU架构演进：从Volta到Blackwell](https://caomaolufei.github.io/AIInfraGuide/prerequisites/模块一-前置知识/gpu/nvidia-gpu-evolution/)
 
 ---
 ## 2026-04-26
