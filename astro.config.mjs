@@ -8,6 +8,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import rehypeTableWrap from './src/utils/rehype-table-wrap.mjs';
 import rehypeReferences from './src/utils/rehype-references.mjs';
+import vibegarden from 'vibegarden/vite';
 
 export default defineConfig({
   site: 'https://caomaolufei.github.io',
@@ -19,6 +20,9 @@ export default defineConfig({
   integrations: [tailwind(), sitemap()],
   experimental: {
     contentLayer: true,
+  },
+  vite: {
+    plugins: [vibegarden()],
   },
   markdown: {
     shikiConfig: {
