@@ -717,7 +717,7 @@ __global__ void reduce_opt(float* input, float* output, int n) {
 }
 ```
 
-> 📌 Reduce 是典型的 **Memory-Bound** 操作（算术强度仅 0.25 FLOP/Byte），优化核心在于提升内存带宽利用率。更多进阶优化（向量化加载 `float4`、Grid Stride Loop、模板展开等）可参考 [CUDA Reduce 算子优化](/AI%20Infra/CUDA编程与算子优化/CUDA编程进阶/CUDA-Reduce算子优化/) 一文。
+> 📌 Reduce 是典型的 **Memory-Bound** 操作（算术强度仅 0.25 FLOP/Byte），优化核心在于提升内存带宽利用率。更多进阶优化（向量化加载 `float4`、Grid Stride Loop、模板展开等）可参考 [CUDA Reduce 算子优化](/AIInfraGuide/cuda/模块二-cuda编程与算子优化/31-cuda-reduce算子优化/) 一文。
 
 ### 6.2 GEMM（矩阵乘法）
 
