@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Build PR preview"]
+    types: [completed]
+  # Only use the default branch to remove previews when a PR closes.
+  pull_request_target:
+    branches: [main]
+    types: [closed]
 
 permissions:
   contents: read
@@ -12,14 +19,30 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   build:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.head_repository.id == github.event.repository.id)) &&
+      (github.event_name != 'pull_request_target' ||
+       github.event.pull_request.head.repo.id == github.event.repository.id)
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      previews: ${{ steps.collect.outputs.previews }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -32,6 +55,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Include current previews after indexing the main site
+        id: collect
+        run: node .github/preview/publish.mjs collect
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -48,3 +77,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+
+  comment:
+    needs: [build, deploy]
+    if: needs.build.outputs.previews != '[]' || github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          sparse-checkout: .github/preview
+          persist-credentials: false
+      - run: node .github/preview/publish.mjs comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ needs.deploy.outputs.url }}
+          PREVIEWS: ${{ needs.build.outputs.previews }}
+          CLOSED_PR: ${{ github.event.pull_request.number }}
