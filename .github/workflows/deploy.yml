@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
   workflow_run:
     workflows: ["Build PR preview"]
     types: [completed]
@@ -22,7 +24,7 @@ concurrency:
   queue: max
 
 jobs:
-  build:
+  plan:
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name != 'workflow_run' ||
@@ -30,6 +32,28 @@ jobs:
         github.event.workflow_run.head_repository.id == github.event.repository.id)) &&
       (github.event_name != 'pull_request_target' ||
        github.event.pull_request.head.repo.id == github.event.repository.id)
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      publish: ${{ github.event_name != 'schedule' || steps.expiry.outputs.due == 'true' }}
+    steps:
+      - name: Skip scheduled rebuilds until a published preview expires
+        id: expiry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ $GITHUB_EVENT_NAME != schedule ]]; then exit 0; fi
+          site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+          status=$(curl -sSL --retry 2 -o expiry -w '%{http_code}' "${site%/}/pr/next-expiry.txt?t=$(date +%s)")
+          if [[ $status == 404 ]]; then exit 0; fi
+          expires=$(cat expiry)
+          [[ $status == 200 && $expires =~ ^[0-9]{10}$ ]] || exit 1
+          if (( expires <= $(date +%s) )); then echo "due=true" >> "$GITHUB_OUTPUT"; fi
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.publish == 'true'
     permissions:
       contents: read
       actions: read
