@@ -1,0 +1,48 @@
+name: Build PR preview
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # Previews share the production origin. Do not publish code from external forks.
+    if: github.event.pull_request.head.repo.id == github.event.repository.id
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build preview and search index
+        env:
+          PREVIEW_PR: ${{ github.event.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # GITHUB_SHA is the PR test merge. A random suffix also separates reruns.
+          export PREVIEW_VERSION="${HEAD_SHA:0:12}-${GITHUB_SHA:0:12}-$(openssl rand -hex 12)"
+          npx astro check
+          npx astro build --config .github/preview/astro.config.mjs
+          npx pagefind --site dist
+          mkdir "$RUNNER_TEMP/preview"
+          mv dist "$RUNNER_TEMP/preview/$PREVIEW_VERSION"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: preview-${{ github.event.number }}-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/preview
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
